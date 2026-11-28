@@ -47,10 +47,6 @@ function applyGuestData(guest) {
   const passes = Math.max(1, Number(guest?.passes ?? guest?.pases ?? 1) || 1);
   const seatsText = `${passes} ${passes === 1 ? "lugar" : "lugares"}`;
 
-  document.getElementById("guestCardName")?.replaceChildren(document.createTextNode(name));
-  document.getElementById("guestCardSeats")?.replaceChildren(document.createTextNode(String(passes)));
-  document.getElementById("guestCardSeatsTxt")?.replaceChildren(document.createTextNode(passes === 1 ? "lugar" : "lugares"));
-
   const nameInput = document.getElementById("rsvp-name");
   if (nameInput) nameInput.value = name;
   const reservedSeats = document.getElementById("reservedSeats");

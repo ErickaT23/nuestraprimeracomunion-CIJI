@@ -133,44 +133,6 @@
     outline-offset:6px;
     border-radius:24px;
   }
-  .guest-card{
-    margin:8px auto 6px;
-    width:min(320px, 82vw);
-    border:1px solid var(--line);
-    background:var(--card);
-    padding:10px 12px;
-    backdrop-filter: blur(6px);
-    border-radius:18px;
-    box-shadow:0 12px 20px rgba(24,26,39,.08);
-  }
-  
-  .guest-line{
-    font-weight:600;
-     letter-spacing:normal;
-    margin-bottom:2px;
-     font-family: var(--body-serif);
-     font-size: 22px;
-    color:var(--olive-dark);
-  }
-  
-  .guest-sub{
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:.14em;
-    color:rgba(34,39,59,.7);
-    font-family: var(--title);
-    line-height:1.1;
-  }
-  
-  .guest-seats{
-    margin-top:4px;
-    font-size:12px;
-    color:var(--olive-dark);
-    font-family: var(--text);
-    font-size: 16px;
-    font-style: italic;
-  }
-  
   .btn-primary{
     border:none;
     padding:12px 18px;
@@ -1725,7 +1687,7 @@ a{
     .marriage-note-medal{
       right:-30px;
       bottom:-32px;
-      top:330px;
+       top:353px;
       width:110px;
     }
     .marriage-note-inner{
@@ -2068,6 +2030,11 @@ a{
     margin-block:0 !important;
     padding-block:34px !important;
   }
+
+  #giftSection{
+    display:none !important;
+  }
+
   /* Nombre pareja */
   .closing h3{
     margin: 0;

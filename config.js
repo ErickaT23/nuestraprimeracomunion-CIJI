@@ -30,7 +30,7 @@ const config = {
     descripcion: "Celebra con nosotros nuestro primer encuentro con Jesús. Carmen Inés & Juan Ignacio.",
     autor: "Two Design",
     keywords: "invitacion de primera comunion, primera comunion, Antigua Guatemala, celebracion religiosa",
-    ogImage: "https://nuestraprimeracomunion.thetwodesign.com/Images/ENVELOPE-2-meta.jpg?v=5"
+    ogImage: "https://nuestraprimeracomunion.thetwodesign.com/Images/ENVELOPE-2-meta.jpg"
   },
   pareja: {
     nombres: "Carmen Inés & Juan Ignacio",
@@ -45,7 +45,7 @@ const config = {
     cierreSubtitulo: "Gracias por acompañarnos en nuestro primer encuentro con Jesús."
   },
   ceremonia: {
-    mensajeLinea1Superior: "Con mucha alegría, les invitamos a acompañarnos",
+    mensajeLinea1Superior: "Con mucha fe y alegría, les invitamos a acompañarnos",
     mensajeLinea1Inferior: "en la primera comunión de",
     mensajeDestacado: "Carmen Inés & Juan Ignacio",
     mensajeLinea3Superior: "Esperamos contar con su presencia en este día",
@@ -112,7 +112,7 @@ const config = {
     mensajeInvitado: "Para nosotros sera un privilegio compartir contigo un momento tan especial.",
     mensajePases: "Hemos reservado {pases} lugares en su honor",
     fechaLabel: "Dia de bendicion",
-    versiculo: "Dejen que los niños vengan a mí, y no se lo impidan, porque el reino de los cielos es de quienes son como ellos. - Mateo 19:14"
+    versiculo: "Dejen que los niños vengan a mí, y no se lo impidan, porque el reino de los cielos es de quienes son como ellos. - Mateo 19,14"
   },
   deseos: {
     titulo: "Buenos deseos",

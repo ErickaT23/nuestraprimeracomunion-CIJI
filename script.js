@@ -40,9 +40,6 @@ const germanTranslations = {
   ".rsvp-popup-subtitle": "Reservierte Plätze",
   "#rsvp-popup-yes": "Ja, sehr gerne",
   "#rsvp-popup-no": "Nein, leider kann ich nicht kommen",
-  ".guest-sub": "Wir haben reserviert",
-  "#guestCardSeatsTxt": "Plätze",
-  "#guestCardSeatsHonor": "für euch",
 };
 
 const spanishTranslations = new Map();
@@ -244,7 +241,7 @@ function renderInvitationContent() {
 
   setText("#coverTag", pareja.portadaEtiqueta || "Mi Primera Comunión");
   setHtml("#coverCouple", `${escapeHtml(heroPrimaryName)} <span class="amp">&</span><br>${escapeHtml(heroSecondaryName)}`);
-  setHeroVerse("#heroVerse", cfg.textos?.versiculo || "Dejen que los niños vengan a mí, y no se lo impidan, porque el reino de los cielos es de quienes son como ellos. - Mateo 19:14");
+  setHeroVerse("#heroVerse", cfg.textos?.versiculo || "Dejen que los niños vengan a mí, y no se lo impidan, porque el reino de los cielos es de quienes son como ellos. - Mateo 19,14");
   setText("#heroBrideName", heroPrimaryName);
   setText("#heroGroomName", heroSecondaryName);
   setDisplay("#heroCoupleAmp", hasHeroSecondaryName, "inline");
@@ -310,7 +307,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderInvitationContent();
 
   // 1) Pintar invitado en portada (desde loads.js)
-  paintGuestCard();
 
   // 2) Botón abrir invitación
   const btnOpenInvite = $$("#btnOpenInvite");
@@ -344,30 +340,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initRotatingSep("rotatingSepImg", getInvitationConfig()?.galeria?.pareja || ["Images/F1.png", "Images/F2.png"]);
   initRotatingSep("celebrationSepImg", getInvitationConfig()?.galeria?.celebracion || ["Images/C1.png", "Images/C2.png"]);
 });
-
-/* ===================== INVITADO EN PORTADA ===================== */
-function paintGuestCard() {
-  const nameEl = $$("#guestCardName");
-  const seatsEl = $$("#guestCardSeats");
-  const seatsTxtEl = $$("#guestCardSeatsTxt");
-
-  // Si no existen (por si aún no pegaste el HTML), no rompe
-  if (!nameEl || !seatsEl) return;
-
-  const g = window.currentGuest;
-
-  if (g && g.name) {
-    nameEl.textContent = g.name;
-    const p = Number(g.passes || 1);
-    seatsEl.textContent = String(p);
-    if (seatsTxtEl) seatsTxtEl.textContent = p === 1 ? "lugar" : "lugares";
-  } else {
-    // Si entraste sin ?id=
-    nameEl.textContent = "Nombre del invitado";
-    seatsEl.textContent = "x";
-    if (seatsTxtEl) seatsTxtEl.textContent = "lugares";
-  }
-}
 
 /* ===================== ABRIR INVITACIÓN ===================== */
 function openInvitation() {
