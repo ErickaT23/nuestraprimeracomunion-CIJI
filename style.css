@@ -320,10 +320,14 @@ a{
     pointer-events:none;
     transition:background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease, opacity .2s ease;
   }
+  .music-bubble[hidden],
+  #bgMusic[hidden]{
+    display:none !important;
+  }
   .language-bubble{
     position:fixed;
     right:18px;
-    bottom:90px;
+    bottom:22px;
     z-index:1200;
     width:58px;
     height:58px;
@@ -1708,7 +1712,7 @@ a{
     }
     .language-bubble{
       right:14px;
-      bottom:80px;
+      bottom:18px;
       width:54px;
       height:54px;
     }
