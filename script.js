@@ -340,8 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initGoldReveal();
 
-  // 4) Música
-  initMusic();
+  // 4) Música desactivada temporalmente
   initLanguageToggle();
 
   // 5) Contador
