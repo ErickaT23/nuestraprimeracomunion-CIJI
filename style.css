@@ -1525,7 +1525,10 @@ a{
     z-index:2;
   }
   .rsvp-editorial-note{
-     position:relative;
+     position:absolute;
+     top:15%;
+     left:50%;
+     transform:translateX(-50%);
      width:min(100%, 340px);
      background:transparent;
      padding:22px 18px 20px;
@@ -1533,7 +1536,7 @@ a{
   }
   .rsvp-form{
     max-width:100%;
-    margin:8px auto 0;
+    margin:20px auto 0;
     display:grid;
     gap:10px;
   }
@@ -1628,7 +1631,7 @@ a{
     box-shadow: 0 3px 8px rgba(111,61,43,.04);
   }
   .rsvp-form{
-    margin:-10px auto 0;
+    margin:20px auto 0;
     gap:0;
   }
   .rsvp #btnConfirmarRsvp{
@@ -1935,9 +1938,8 @@ a{
     }
     .rsvp-editorial-note{
        width:min(100%, 255px);
-       top:15%;
        padding:18px 14px 16px;
-    }
+     }
     .rsvp-response-group{
       grid-template-columns:1fr;
     }
