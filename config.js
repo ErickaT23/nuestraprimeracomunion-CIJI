@@ -30,7 +30,7 @@ const config = {
     descripcion: "Celebra con nosotros nuestro primer encuentro con Jesús. Carmen Inés & Juan Ignacio.",
     autor: "Two Design",
     keywords: "invitacion de primera comunion, primera comunion, Antigua Guatemala, celebracion religiosa",
-    ogImage: "https://nuestraprimeracomunion.thetwodesign.com/Images/ENVELOPE-2.webp?v=4"
+    ogImage: "https://nuestraprimeracomunion.thetwodesign.com/Images/ENVELOPE-2-meta.jpg?v=5"
   },
   pareja: {
     nombres: "Carmen Inés & Juan Ignacio",
