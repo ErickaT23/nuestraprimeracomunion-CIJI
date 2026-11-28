@@ -302,13 +302,6 @@ function renderInvitationContent() {
     transferBackdrop.remove();
   }
 
-  const source = $$("#bgMusicSource");
-  const audio = $$("#bgMusic");
-  if (source && cfg.musica?.archivo) {
-    source.src = cfg.musica.archivo;
-    audio?.load();
-  }
-
   renderTimeline();
   renderDressCodeSwatches();
 }
@@ -395,9 +388,6 @@ function openInvitation() {
     document.body.classList.add("invitation-open");
     const countdownDate = getEventDateParts();
     initCountdown(countdownDate.year, countdownDate.month, countdownDate.day, countdownDate.hours, countdownDate.minutes, countdownDate.seconds);
-
-    // ✅ Reproducir música automáticamente (por el click del usuario)
-    await autoplayMusic();
 
     // Scroll suave al hero
     setTimeout(() => {
