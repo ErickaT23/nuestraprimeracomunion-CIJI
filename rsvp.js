@@ -72,20 +72,16 @@ async function apiSend(data) {
 
 async function saveConfirmationToFirebase(invitado, respuesta, pasesSeleccionados) {
   const rsvpDB = window.RSVPDatabase;
-  if (!rsvpDB?.saveConfirmation || !invitado?.id) return;
+  if (!rsvpDB?.saveConfirmation || !invitado?.id) throw new Error("Firebase no está disponible");
 
-  try {
-    await rsvpDB.saveConfirmation(getEventId(), {
-      id: String(invitado.id),
-      nombre: invitado.nombre,
-      pasesAsignados: Math.max(1, Number(invitado.pases || 1)),
-      respuesta: String(respuesta || "").toLowerCase(),
-      cantidadConfirmada: respuesta === "SI" ? pasesSeleccionados : 0,
-      fechaConfirmacion: Date.now(),
-    });
-  } catch (error) {
-    console.warn("No se pudo guardar la confirmación en Firebase:", error);
-  }
+  await rsvpDB.saveConfirmation(getEventId(), {
+    id: String(invitado.id),
+    nombre: invitado.nombre,
+    pasesAsignados: Math.max(1, Number(invitado.pases || 1)),
+    respuesta: String(respuesta || "").toLowerCase(),
+    cantidadConfirmada: respuesta === "SI" ? pasesSeleccionados : 0,
+    fechaConfirmacion: Date.now(),
+  });
 }
 
 function clearStoredConfirmations() {
@@ -330,26 +326,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnSubmit) btnSubmit.disabled = true;
 
     try {
-      const res = await apiSend({
+      await saveConfirmationToFirebase(invitado, respuesta, pasesSeleccionados);
+
+      // El endpoint externo es secundario; Firebase conserva el estado principal.
+      apiSend({
         guestId: getRemoteGuestId(invitado.id),
         nombre: inputNombre.value.trim() || invitado.nombre,
         pases: String(pasesSeleccionados),
         respuesta,
-      });
+      }).catch((error) => console.warn("No se pudo enviar al endpoint externo:", error));
 
-      if (res && (res.ok === true || res.success === true)) {
-        await saveConfirmationToFirebase(invitado, respuesta, pasesSeleccionados);
-        sendRSVPToWhatsApp(invitado, inputNombre.value.trim() || invitado.nombre, respuesta, pasesSeleccionados);
-        const okMessage = respuesta === "SI"
-          ? "Gracias por confirmar tu asistencia. Nos alegra mucho compartir este día tan especial contigo."
-          : "Lamentamos que no puedas acompañarnos. Te tendremos presente y esperamos verte en otra ocasión.";
-        markConfirmedUI(okMessage);
-        return;
-      }
-
-      console.warn("Respuesta del endpoint:", res);
-      if (btnSubmit) btnSubmit.disabled = false;
-      showMsg(msg, "No se pudo guardar tu respuesta. Intenta de nuevo.", "error");
+      sendRSVPToWhatsApp(invitado, inputNombre.value.trim() || invitado.nombre, respuesta, pasesSeleccionados);
+      const okMessage = respuesta === "SI"
+        ? "Gracias por confirmar tu asistencia. Nos alegra mucho compartir este día tan especial contigo."
+        : "Lamentamos que no puedas acompañarnos. Te tendremos presente y esperamos verte en otra ocasión.";
+      markConfirmedUI(okMessage);
     } catch (error) {
       console.error("apiSend:", error);
       if (btnSubmit) btnSubmit.disabled = false;
