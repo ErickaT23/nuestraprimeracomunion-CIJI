@@ -4,12 +4,12 @@
 const $$ = (s) => document.querySelector(s);
 
 const germanTranslations = {
-  "#coverTag": "Unsere Erste Kommunion",
+  "#coverTag": "Unsere Erstkommunion",
   "#heroVerse p:first-child": "Lasst die Kinder zu mir kommen und hindert sie nicht daran; denn Menschen wie ihnen gehört das Himmelreich.",
   "#heroVerse p:last-child": "Matthäus 19,14",
   "#btnOpenInvite": "Einladung öffnen",
   "#marriageNoteLine1Top": "Mit großer Freude laden wir euch ein",
-  "#marriageNoteLine1Bottom": "zur Ersten Kommunion von",
+  "#marriageNoteLine1Bottom": "zur Erstkommunion von",
   "#marriageNoteLine3Top": "Wir freuen uns sehr, diesen besonderen Tag",
   "#marriageNoteLine3Bottom": "mit euch zu feiern",
   "#countdown h3": "Bald ist es so weit!",
@@ -29,7 +29,7 @@ const germanTranslations = {
   "#btnToggleWishForm": "Nachricht senden",
   "#btnToggleWishes": "Nachrichten lesen",
   "#albumDigital h3": "Digitales Album",
-  "#albumDigital p": "Scannt den QR-Code oder nutzt den Button, um Fotos von unserer Ersten Kommunion hochzuladen und diese schönen Erinnerungen festzuhalten.",
+  "#albumDigital p": "Scannt den QR-Code oder nutzt den Button, um Fotos von unserer Erstkommunion hochzuladen und diese schönen Erinnerungen festzuhalten.",
   "#albumDigital a": "Fotos hochladen",
   "#rsvpTitle": "Zusage",
   "#rsvpCopy": "Es ist uns sehr wichtig, dass ihr uns so bald wie möglich mitteilt, ob ihr dabei sein könnt.",
