@@ -97,14 +97,14 @@
 
   function updateSummary(rows) {
     const totals = rows.reduce((acc, row) => {
+      if (String(row.id) === "35") return acc;
       acc.total += 1;
       if (row.respuesta === "si") {
-        acc.yes += 1;
-        acc.people += Math.max(0, Number(row.cantidadConfirmada) || 0);
+        acc.yes += Math.max(0, Number(row.cantidadConfirmada) || 0);
       } else if (row.respuesta === "no") {
-        acc.no += 1;
+        acc.no += Math.max(0, Number(row.pasesAsignados) || 0);
       } else {
-        acc.pending += 1;
+        acc.pending += Math.max(0, Number(row.pasesAsignados) || 0);
       }
       return acc;
     }, { total: 0, yes: 0, no: 0, pending: 0, people: 0 });
