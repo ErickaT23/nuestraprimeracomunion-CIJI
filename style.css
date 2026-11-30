@@ -2035,6 +2035,10 @@ a{
     display:none !important;
   }
 
+  #rsvpSection[hidden]{
+    display:none !important;
+  }
+
   /* Nombre pareja */
   .closing h3{
     margin: 0;
