@@ -46,6 +46,8 @@ function applyGuestData(guest) {
   const name = String(guest?.name || guest?.nombre || "Invitado");
   const passes = Math.max(1, Number(guest?.passes ?? guest?.pases ?? 1) || 1);
   const seatsText = `${passes} ${passes === 1 ? "lugar" : "lugares"}`;
+  const rsvpSection = document.getElementById("rsvpSection");
+  if (rsvpSection) rsvpSection.hidden = String(guest?.id) === "35";
 
   const nameInput = document.getElementById("rsvp-name");
   if (nameInput) nameInput.value = name;
