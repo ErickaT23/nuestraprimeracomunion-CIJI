@@ -326,11 +326,11 @@ body {
   }
 
   .summary-label {
-    font-size: 1rem;
+    font-size: 0.5rem;
   }
 
   .summary-value {
-    font-size: clamp(2.8rem, 3.5vw, 4.2rem);
+    font-size: clamp(2.3rem, 3vw, 3.7rem);
   }
 
   .dashboard-table-panel {
@@ -338,7 +338,7 @@ body {
   }
 
   .table-panel-header h2 {
-    font-size: 2.2rem;
+    font-size: 1.7rem;
   }
 
   .table-panel-header p,
@@ -347,12 +347,12 @@ body {
   .table-clear-btn,
   .table-export-btn,
   .filter-chip {
-    font-size: 1.3rem;
+    font-size: 0.8rem;
   }
 
   .filter-chip {
-    padding: 1rem 1.5rem;
-    font-size: 1.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
   }
 
   .confirmations-table {
@@ -363,7 +363,7 @@ body {
   .table-clear-btn,
   .table-export-btn,
   .filter-chip {
-    padding: 0.85rem 1.2rem;
+    padding: 0.6rem 1rem;
   }
 
   .confirmations-table th,
@@ -372,13 +372,13 @@ body {
   }
 
   .confirmations-table th {
-    font-size: 0.94rem;
+    font-size: 0.7rem;
   }
 
   .status-badge {
     min-width: 220px;
-    padding: 0.3rem 0.9rem;
-    font-size: 0.86rem;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.7rem;
   }
 }
 
