@@ -113,7 +113,6 @@
     document.getElementById("summary-yes").textContent = String(totals.yes);
     document.getElementById("summary-no").textContent = String(totals.no);
     document.getElementById("summary-pending").textContent = String(totals.pending);
-    document.getElementById("summary-confirmed-people").textContent = String(totals.people);
   }
 
   function renderTable(rows) {

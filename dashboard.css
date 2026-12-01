@@ -87,9 +87,9 @@ body {
 
 .dashboard-summary {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.8rem;
-  padding: 0.9rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.1rem;
   margin-bottom: 1.3rem;
 }
 
@@ -98,8 +98,8 @@ body {
   border: 1px solid var(--line);
   background: linear-gradient(180deg, var(--paper-strong), rgba(245, 243, 238, 0.95));
   box-shadow: var(--shadow-soft);
-  padding: 1rem;
-  min-height: 110px;
+  padding: 1.3rem;
+  min-height: 140px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -112,7 +112,7 @@ body {
 .summary-label {
   margin: 0;
   font-family: "Cinzel", serif;
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--blue-soft);
@@ -124,7 +124,7 @@ body {
 
 .summary-value {
   margin: 0.45rem 0 0;
-  font-size: clamp(1.7rem, 2vw, 2.2rem);
+  font-size: clamp(2rem, 2.5vw, 2.8rem);
   font-weight: 600;
   color: var(--navy);
 }
@@ -292,6 +292,94 @@ body {
 
 .mobile-row span:first-child {
   color: var(--blue-soft);
+}
+
+@media (min-width: 981px) {
+  .dashboard-shell {
+    width: calc(100% - 6rem);
+    max-width: none;
+    padding: 3rem 0 4rem;
+  }
+
+  .dashboard-header {
+    padding: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .dashboard-header h1 {
+    font-size: clamp(2.4rem, 4vw, 4rem);
+  }
+
+  .dashboard-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .dashboard-summary {
+    gap: 1.25rem;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .summary-card {
+    min-height: 165px;
+    padding: 1.5rem;
+  }
+
+  .summary-label {
+    font-size: 1rem;
+  }
+
+  .summary-value {
+    font-size: clamp(2.8rem, 3.5vw, 4.2rem);
+  }
+
+  .dashboard-table-panel {
+    padding: 2.5rem;
+  }
+
+  .table-panel-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .table-panel-header p,
+  .table-search-label,
+  .table-search-input,
+  .table-clear-btn,
+  .table-export-btn,
+  .filter-chip {
+    font-size: 1.3rem;
+  }
+
+  .filter-chip {
+    padding: 1rem 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .confirmations-table {
+    font-size: 2.1rem;
+  }
+
+  .table-search-input,
+  .table-clear-btn,
+  .table-export-btn,
+  .filter-chip {
+    padding: 0.85rem 1.2rem;
+  }
+
+  .confirmations-table th,
+  .confirmations-table td {
+    padding: 1rem 1.1rem;
+  }
+
+  .confirmations-table th {
+    font-size: 0.94rem;
+  }
+
+  .status-badge {
+    min-width: 220px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.86rem;
+  }
 }
 
 @media (max-width: 980px) {
